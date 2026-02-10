@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  basic-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Verify required files exist
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f app.js
+
+      - name: Upload site files as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            index.html
+            styles.css
+            app.js
