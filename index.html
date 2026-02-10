@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Todo List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Todo List</h1>
+
+    <form id="todoForm" class="row">
+      <input id="todoInput" type="text" placeholder="Add a task..." autocomplete="off" />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="todoList" class="list"></ul>
+
+<div class="statusRow">
+  <span id="itemsLeft" class="badge">0 left</span>
+
+  <button id="clearCompleted" class="linkBtn" type="button">
+    Clear completed
+  </button>
+</div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
